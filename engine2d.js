@@ -164,7 +164,7 @@
       ctx.font = "800 16px 'Fredoka', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const text = state.sceneMode === "action" ? "BEAM!" : state.sceneMode === "bugs" ? "QA!" : "2D";
+      const text = state.sceneMode === "action" ? "BEAM!" : state.sceneMode === "bugs" ? "QA!" : "GO!";
       ctx.fillText(text, 0, 1);
       ctx.restore();
     }
@@ -320,7 +320,7 @@
 
       const hud = document.getElementById("stage-telemetry");
       if (hud) {
-        hud.textContent = `2D SCENE: ${state.sceneMode.toUpperCase()} | SPEED: ${state.speed.toFixed(1)}x`;
+        hud.textContent = `SCENE: ${state.sceneMode.toUpperCase()} | SPEED: ${state.speed.toFixed(1)}x`;
       }
 
       requestAnimationFrame(frame);

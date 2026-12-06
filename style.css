@@ -189,9 +189,9 @@ article[id] {
   background: #ffffff;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   font-weight: 800;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   white-space: nowrap;
   box-shadow: 2px 2px 0 var(--ink);
@@ -738,57 +738,53 @@ article[id] {
   cursor: pointer;
 }
 
-/* 2D Animated Cartoon Actors */
+/* Animated Real Cartoon Character Images */
 .shinchan-stage-actor {
   position: absolute;
-  bottom: 4px;
-  left: 10px;
-  width: 144px;
+  bottom: 6px;
+  left: 8px;
+  width: 158px;
   cursor: pointer;
   transform-origin: center bottom;
   animation: shinchanCartoonBounce 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
   z-index: 4;
-  filter: drop-shadow(0 5px 0 rgba(30, 27, 75, 0.12));
+  filter: drop-shadow(0 6px 0 rgba(30, 27, 75, 0.12));
+}
+
+.shinchan-stage-actor img,
+.shiro-stage-actor img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.25s ease, transform 0.2s ease;
 }
 
 .shinchan-stage-actor.boing {
   animation: cartoonSquashJump 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.shinchan-stage-actor .eyebrow-l,
-.shinchan-stage-actor .eyebrow-r {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: eyebrowWiggle 2.8s ease-in-out infinite;
-}
-
-.shinchan-stage-actor .eye-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cartoonBlink 3.6s ease-in-out infinite;
-}
-
-.shinchan-stage-actor .wave-arm {
-  transform-box: fill-box;
-  transform-origin: 15% 75%;
-  animation: armWave 1.8s ease-in-out infinite;
-}
-
 .shiro-stage-actor {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 92px;
+  top: 10px;
+  right: 12px;
+  width: 98px;
   pointer-events: none;
   animation: shiroFloatBounce 3.2s ease-in-out infinite;
   z-index: 4;
-  filter: drop-shadow(0 4px 0 rgba(30, 27, 75, 0.1));
+  filter: drop-shadow(0 5px 0 rgba(30, 27, 75, 0.1));
 }
 
-.shiro-stage-actor .shiro-tail {
-  transform-box: fill-box;
-  transform-origin: 20% 80%;
-  animation: tailWag 0.55s ease-in-out infinite alternate;
+.profile-avatar-img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: linear-gradient(135deg, var(--pink-soft), var(--blue-soft));
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 6px;
 }
 
 .speech-bubble-2d {
