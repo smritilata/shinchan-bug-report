@@ -54,52 +54,55 @@
         <!-- Ground shadow -->
         <ellipse cx="84" cy="190" rx="44" ry="7" fill="rgba(17,24,39,0.14)"/>
 
-        <!-- Left & Right Ears (Signature round cartoon ears) -->
-        <circle cx="35" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
-        <path d="M32 65 Q36 68 33 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="129" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
-        <path d="M132 65 Q128 68 131 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+        <!-- Head group for smooth cursor-tracking tilt -->
+        <g class="shinchan-head-rig">
+          <!-- Left & Right Ears (Signature round cartoon ears) -->
+          <circle cx="35" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
+          <path d="M32 65 Q36 68 33 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="129" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
+          <path d="M132 65 Q128 68 131 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Head: Iconic Shinchan chubby potato-cheek silhouette -->
-        <path d="M40 54
-                 C40 22, 124 22, 124 56
-                 C135 66, 136 93, 114 100
-                 C96 105, 64 105, 45 96
-                 C30 88, 30 66, 40 54 Z"
-          fill="#ffd3b6" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
+          <!-- Head: Iconic Shinchan chubby potato-cheek silhouette -->
+          <path d="M40 54
+                   C40 22, 124 22, 124 56
+                   C135 66, 136 93, 114 100
+                   C96 105, 64 105, 45 96
+                   C30 88, 30 66, 40 54 Z"
+            fill="#ffd3b6" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
 
-        <!-- Short Buzzcut Hair with classic forehead curve -->
-        <path d="M39 58
-                 C38 22, 124 20, 124 57
-                 C117 44, 104 37, 83 38
-                 C62 37, 48 44, 39 58 Z"
-          fill="#111827"/>
+          <!-- Short Buzzcut Hair with classic forehead curve -->
+          <path d="M39 58
+                   C38 22, 124 20, 124 57
+                   C117 44, 104 37, 83 38
+                   C62 37, 48 44, 39 58 Z"
+            fill="#111827"/>
 
-        ${helmet}
-        ${chocobiCrown}
+          ${helmet}
+          ${chocobiCrown}
 
-        <!-- Thick Signature Caterpillar Eyebrows (animated wiggle) -->
-        <path class="eyebrow-l" d="M47 47 Q61 38 73 48" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-        <path class="eyebrow-r" d="M90 48 Q103 38 117 47" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          <!-- Thick Signature Caterpillar Eyebrows (animated wiggle) -->
+          <path class="eyebrow-l" d="M47 47 Q61 38 73 48" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          <path class="eyebrow-r" d="M90 48 Q103 38 117 47" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
 
-        <!-- Big Expressive Cartoon Eyes + Blink + Cursor Tracking Pupils -->
-        <g class="eye-blink">
-          <ellipse cx="62" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-          <ellipse cx="101" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-          <g class="shinchan-pupil">
-            <circle cx="63" cy="66" r="5.5" fill="#111827"/>
-            <circle cx="102" cy="66" r="5.5" fill="#111827"/>
-            <circle cx="65" cy="63.5" r="2.2" fill="#ffffff"/>
-            <circle cx="104" cy="63.5" r="2.2" fill="#ffffff"/>
+          <!-- Big Expressive Cartoon Eyes + Blink + Cursor Tracking Pupils -->
+          <g class="eye-blink">
+            <ellipse cx="62" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+            <ellipse cx="101" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+            <g class="shinchan-pupil">
+              <circle cx="63" cy="66" r="5.5" fill="#111827"/>
+              <circle cx="102" cy="66" r="5.5" fill="#111827"/>
+              <circle cx="65" cy="63.5" r="2.2" fill="#ffffff"/>
+              <circle cx="104" cy="63.5" r="2.2" fill="#ffffff"/>
+            </g>
           </g>
+
+          <!-- Cute Cheek Blush -->
+          <ellipse cx="45" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
+          <ellipse cx="118" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
+
+          <!-- Mouth -->
+          ${mouth}
         </g>
-
-        <!-- Cute Cheek Blush -->
-        <ellipse cx="45" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
-        <ellipse cx="118" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
-
-        <!-- Mouth -->
-        ${mouth}
 
         <!-- Left Arm -->
         <path d="M51 108 L24 122 L31 134 L55 120" fill="#ffd3b6" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
@@ -237,8 +240,13 @@
         const fieldsHtml = Object.entries(obs.fields)
           .map(([label, text]) => {
             const isHi = highlightKeys.includes(label);
+            const lane = ["Scenario", "Observed", "Actual result"].includes(label)
+              ? "observed"
+              : ["Expected / question", "Expected result", "Pass criteria", "Recommended follow-up"].includes(label)
+              ? "expected"
+              : "";
             return `
-              <div class="obs-field ${isHi ? "highlight-phase" : ""}">
+              <div class="obs-field ${isHi ? "highlight-phase" : ""}" ${lane ? `data-field-lane="${lane}"` : ""}>
                 <span class="obs-field-label">${label}</span>
                 <p class="obs-field-text">${text}</p>
               </div>
@@ -280,6 +288,23 @@
       .join("");
 
     window.Shinchan4D?.refreshTilt();
+    bindCardDiagramSync();
+  }
+
+  function bindCardDiagramSync() {
+    document.querySelectorAll(".obs-card").forEach((card) => {
+      const box = card.querySelector(".diagram-box");
+      if (!box) return;
+      card.querySelectorAll("[data-field-lane]").forEach((field) => {
+        field.addEventListener("pointerenter", () => {
+          box.classList.remove("lane-observed", "lane-expected");
+          box.classList.add(`lane-${field.dataset.fieldLane}`);
+        });
+        field.addEventListener("pointerleave", () => {
+          box.classList.remove("lane-observed", "lane-expected");
+        });
+      });
+    });
   }
 
   function renderImpactTriageQuestions() {
@@ -349,15 +374,21 @@
 
     const outcome = document.getElementById("retest-outcome");
     const completed = reproCount + nonCount;
+    window.Shinchan4D?.setTrialColors([...trialStates]);
     if (completed === 0) {
+      window.Shinchan4D?.setAccentMode("default");
       outcome.textContent =
         "Click the 5 trial buttons above to simulate the Figure 11 reproduction workflow across 5 attempts.";
     } else if (completed < 5) {
+      window.Shinchan4D?.setAccentMode("default");
       outcome.textContent = `${completed}/5 attempts logged (${reproCount} reproduced, ${nonCount} not reproduced). Complete all 5 attempts to reach the triage decision.`;
     } else if (reproCount === 5) {
+      window.Shinchan4D?.setAccentMode("repro");
+      window.Shinchan4D?.triggerActionBeam();
       outcome.textContent =
         "Decision (5/5 reproduced): Mark reproducible; capture prompt, transcript, recording & action ID/log and share with product owner.";
     } else {
+      window.Shinchan4D?.setAccentMode("alert");
       outcome.textContent = `Decision (${reproCount}/5 reproduced): Mark pass or blocked; record open questions for the product/QA owner.`;
     }
   }
@@ -453,8 +484,64 @@
         currentFilter = btn.dataset.obsFilter;
         renderObservations();
         window.ShinchanAudio?.playChocobiPop();
+
+        // Smart 4D reaction to selected QA filter
+        if (currentFilter === "first") {
+          window.Shinchan4D?.setShape("orthoplex");
+          window.Shinchan4D?.setAccentMode("alert");
+          updateShapePills("orthoplex");
+          const bubble = document.getElementById("shinchan-bubble");
+          if (bubble) bubble.textContent = "Triage First Alert! Checking Obs 5 & Obs 6!";
+        } else if (currentFilter === "async" || currentFilter === "control") {
+          window.Shinchan4D?.setShape("torus");
+          window.Shinchan4D?.setAccentMode("default");
+          updateShapePills("torus");
+        } else {
+          window.Shinchan4D?.setShape("tesseract");
+          window.Shinchan4D?.setAccentMode("default");
+          updateShapePills("tesseract");
+        }
       });
     });
+
+    function updateShapePills(shapeKey) {
+      document.querySelectorAll("[data-shape]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shape === shapeKey);
+      });
+    }
+
+    // Smooth cartoon head & eye rig + smart scroll progress bar
+    let headTargetRot = 0;
+    let headCurRot = 0;
+    window.addEventListener("pointermove", (e) => {
+      const nx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
+      const ny = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
+      headTargetRot = nx * 7;
+      document.querySelectorAll(".shinchan-pupil").forEach((p) => {
+        p.setAttribute("transform", `translate(${(nx * 2.8).toFixed(2)}, ${(ny * 2.4).toFixed(2)})`);
+      });
+    });
+
+    function animateCartoonHead() {
+      headCurRot += (headTargetRot - headCurRot) * 0.12;
+      document.querySelectorAll(".shinchan-head-rig").forEach((rig) => {
+        rig.setAttribute("transform", `rotate(${headCurRot.toFixed(2)} 82 70)`);
+      });
+      requestAnimationFrame(animateCartoonHead);
+    }
+    requestAnimationFrame(animateCartoonHead);
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const fill = document.getElementById("scroll-progress-fill");
+        if (!fill) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        fill.style.width = `${pct.toFixed(1)}%`;
+      },
+      { passive: true }
+    );
 
     document.querySelectorAll("[data-time-phase]").forEach((btn) => {
       btn.addEventListener("click", () => {

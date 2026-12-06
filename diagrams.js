@@ -60,9 +60,15 @@
   function arrow(x1, y1, x2, y2, label = "", animated = true) {
     const mx = (x1 + x2) / 2;
     const my = (y1 + y2) / 2 - 5;
+    const packet = animated
+      ? `<circle r="3.4" fill="#0096ff" stroke="#111827" stroke-width="1.2">
+           <animateMotion dur="1.7s" repeatCount="indefinite" path="M ${x1} ${y1} L ${x2} ${y2}" />
+         </circle>`
+      : "";
     return `
       <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="2"
         marker-end="url(#qa-arrow)" ${animated ? 'class="flow-pulse"' : ""} />
+      ${packet}
       ${
         label
           ? `<text x="${mx}" y="${my}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${escapeXml(
@@ -131,10 +137,14 @@
       860,
       290,
       `
-      ${groupBox(12, 12, topBoxW, 102, "Observed (as reported)", "#c92a2a")}
-      ${obsNodes}
-      ${obsArrows}
-      ${expSvg}
+      <g class="diagram-lane" data-lane="observed">
+        ${groupBox(12, 12, topBoxW, 102, "Observed (as reported)", "#c92a2a")}
+        ${obsNodes}
+        ${obsArrows}
+      </g>
+      <g class="diagram-lane" data-lane="expected">
+        ${expSvg}
+      </g>
     `
     );
   }
