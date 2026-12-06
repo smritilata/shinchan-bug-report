@@ -44,9 +44,16 @@
       </div>
     </header>
 
-    <!-- 4D Hyperspace Hero -->
+    <!-- 4D White Cartoon Hero -->
     <section class="hero-4d" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-clouds" aria-hidden="true">
+        <svg class="cartoon-cloud c1" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 56 C10 56, 8 36, 24 34 C26 16, 54 12, 66 26 C80 14, 108 20, 108 38 C124 38, 126 56, 108 56 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+        </svg>
+        <svg class="cartoon-cloud c2" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 56 C10 56, 8 36, 24 34 C26 16, 54 12, 66 26 C80 14, 108 20, 108 38 C124 38, 126 56, 108 56 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+        </svg>
+      </div>
       <div class="hero-inner">
         <div>
           <div class="kicker-row">
@@ -84,7 +91,8 @@
             </div>
             <div class="shinchan-stage-actor" id="shinchan-actor" title="Click Shinchan for 4D Action Beam!"></div>
             <div class="shiro-stage-actor" id="shiro-actor"></div>
-            <div class="hyper-telemetry" id="hyper-telemetry">XW:0.00 | YW:0.00 | W-Slice:+0.00</div>
+            <div class="comic-pop-badge" id="comic-pop-badge">ZAP! 4D BEAM!</div>
+            <div class="hyper-telemetry" id="hyper-telemetry">XW:0.00 | YW:0.00 | W:+0.00</div>
           </div>
 
           <div class="controls-4d">
@@ -291,10 +299,10 @@
         <div class="retest-lab" data-tilt-4d>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
-              <h3 style="margin:0; font-family:var(--font-display); color:var(--shin-yellow);">
+              <h3 style="margin:0; font-family:var(--font-display); color:var(--shin-red);">
                 Interactive 5-Trial Reproduction Gate
               </h3>
-              <p style="margin:4px 0 0; color:#d7deff; font-size:0.92rem;">
+              <p style="margin:4px 0 0; color:var(--ink-muted); font-size:0.92rem;">
                 Click each trial to cycle Pending → Reproduced → Not Reproduced per Figure 11.
               </p>
             </div>
@@ -311,7 +319,7 @@
 
           <div
             id="retest-outcome"
-            style="background:rgba(0,229,255,0.12); border:1.5px solid var(--action-cyan); border-radius:12px; padding:12px 14px; font-family:var(--font-mono); font-size:0.84rem;"
+            style="background:#eef9ff; border:2px solid var(--ink); border-radius:12px; padding:12px 14px; font-family:var(--font-mono); font-size:0.84rem; font-weight:700;"
           ></div>
         </div>
 
@@ -378,10 +386,10 @@
           </div>
 
           <div class="comic-card dark" data-tilt-4d>
-            <h3 style="margin-top:0; font-family:var(--font-display); color:var(--shin-yellow);">
+            <h3 style="margin-top:0; font-family:var(--font-display); color:var(--shin-red);">
               Conclusion &amp; Next Steps
             </h3>
-            <p id="conclusion-text" style="margin-bottom:0; color:#eef2ff;"></p>
+            <p id="conclusion-text" style="margin-bottom:0; color:var(--ink);"></p>
           </div>
         </div>
       </section>
