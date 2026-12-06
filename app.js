@@ -1,24 +1,24 @@
 /**
- * app.js — Interactive White Cartoon Shinchan 4D QA Portfolio Controller
+ * app.js — Interactive White, Pink & Blue 2D Cartoon Shinchan QA Portfolio Controller
  */
 
 (function () {
   "use strict";
 
   const SHINCHAN_QUIPS = [
-    "Action Beam QA! Exploring Backdoor AI across 4 dimensions!",
+    "Action Beam QA! Hover any O1–O7 bubble or click me for QA tips!",
     "Remember: Observations are NOT confirmed bugs until reproduced!",
     "Whoa! Check Obs 5 & Obs 6 — Triage FIRST before Mom finds out!",
     "97 vs 87? Even Shiro knows which Chocobi pile is bigger!",
-    "Drag the 4D Tesseract or scrub W-Slice to warp through test states!",
+    "Pink & Blue 2D Cartoon Power! Click the capsule to replay the summon!",
   ];
 
   const COMIC_POPS = [
-    "ZAP! 4D BEAM!",
+    "ZAP! 2D BEAM!",
     "BOING! QA MODE!",
-    "ACTION MASK!!",
-    "CHOCOBI POWER!",
-    "4D WARP!!",
+    "ACTION BLUE!!",
+    "CHOCOBI PINK!",
+    "POW! RETEST!!",
   ];
 
   let quipIdx = 0;
@@ -27,8 +27,9 @@
   let trialStates = [null, null, null, null, null];
   let isOpening = false;
   let isSummoned = false;
+  let currentCostume = "classic";
 
-  // ── Full-Screen Particle Canvas Burst Engine (Pokémon-portfolio style) ─────
+  // ── Full-Screen Particle Canvas Burst Engine (Pink, Blue & Pastel) ───────
   const burstCanvas = document.getElementById("burst-canvas");
   const burstCtx = burstCanvas ? burstCanvas.getContext("2d") : null;
   let burstParticles = [];
@@ -53,7 +54,7 @@
       this.radius = Math.random() * 4.5 + 2.2;
       this.life = 1.0;
       this.decay = Math.random() * 0.024 + 0.015;
-      const palette = ["#ef3340", "#ffd426", "#0096ff", "#10b981", "#ff5ca8", "#ffffff"];
+      const palette = ["#ff4d9d", "#38bdf8", "#a855f7", "#0ea5e9", "#f472b6", "#ffffff"];
       this.color = customColor || palette[Math.floor(Math.random() * palette.length)];
     }
 
@@ -69,7 +70,7 @@
       ctx.save();
       ctx.globalAlpha = Math.max(0, this.life);
       ctx.fillStyle = this.color;
-      ctx.strokeStyle = "#111827";
+      ctx.strokeStyle = "#1e1b4b";
       ctx.lineWidth = 1.1;
       ctx.shadowBlur = 8;
       ctx.shadowColor = this.color;
@@ -115,112 +116,95 @@
 
   function shinchanSvg(costume = "classic", excited = false) {
     const shirtColor =
-      costume === "actionmask" ? "#0096ff" : costume === "chocobi" ? "#ff5ca8" : "#ef3340";
+      costume === "actionmask" ? "#38bdf8" : costume === "chocobi" ? "#ff4d9d" : "#ff66a3";
     const shortsColor =
-      costume === "actionmask" ? "#ffd426" : costume === "chocobi" ? "#10b981" : "#ffd426";
+      costume === "actionmask" ? "#f472b6" : costume === "chocobi" ? "#7dd3fc" : "#7dd3fc";
 
     const helmet =
       costume === "actionmask"
-        ? `<path d="M40 50 C40 16, 124 16, 124 50 L121 66 L43 66 Z" fill="#0096ff" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
-           <path d="M43 52 L121 52 L118 65 L46 65 Z" fill="#111827"/>
-           <polygon points="81,18 90,34 83,34 91,49 74,31 80,31" fill="#ffd426" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>`
+        ? `<path d="M40 50 C40 16, 124 16, 124 50 L121 66 L43 66 Z" fill="#0ea5e9" stroke="#1e1b4b" stroke-width="3.8" stroke-linejoin="round"/>
+           <path d="M43 52 L121 52 L118 65 L46 65 Z" fill="#1e1b4b"/>
+           <polygon points="81,18 90,34 83,34 91,49 74,31 80,31" fill="#fbcfe8" stroke="#1e1b4b" stroke-width="2" stroke-linejoin="round"/>`
         : "";
 
     const chocobiCrown =
       costume === "chocobi"
-        ? `<polygon points="82,4 87,16 100,16 90,24 94,36 82,28 70,36 74,24 64,16 77,16" fill="#ffd426" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>`
+        ? `<polygon points="82,4 87,16 100,16 90,24 94,36 82,28 70,36 74,24 64,16 77,16" fill="#bae6fd" stroke="#1e1b4b" stroke-width="2.6" stroke-linejoin="round"/>`
         : "";
 
     const mouth = excited
-      ? `<ellipse cx="83" cy="88" rx="8.5" ry="9.5" fill="#d93848" stroke="#111827" stroke-width="3"/>
-         <path d="M77 92 Q83 87 89 92" fill="#ff9eb5"/>`
-      : `<path d="M72 86 Q83 95 94 84" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>`;
+      ? `<ellipse cx="83" cy="88" rx="8.5" ry="9.5" fill="#ec4899" stroke="#1e1b4b" stroke-width="3"/>
+         <path d="M77 92 Q83 87 89 92" fill="#fbcfe8"/>`
+      : `<path d="M72 86 Q83 95 94 84" fill="none" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round"/>`;
 
     return `
       <svg viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg" aria-label="Shinchan Cartoon Mascot">
-        <!-- Ground shadow -->
-        <ellipse cx="84" cy="190" rx="44" ry="7" fill="rgba(17,24,39,0.14)"/>
+        <ellipse cx="84" cy="190" rx="44" ry="7" fill="rgba(30,27,75,0.12)"/>
 
-        <!-- Head group for smooth cursor-tracking tilt -->
         <g class="shinchan-head-rig">
-          <!-- Left & Right Ears (Signature round cartoon ears) -->
-          <circle cx="35" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
-          <path d="M32 65 Q36 68 33 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="129" cy="68" r="11" fill="#ffd3b6" stroke="#111827" stroke-width="3.6"/>
-          <path d="M132 65 Q128 68 131 72" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="35" cy="68" r="11" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.6"/>
+          <path d="M32 65 Q36 68 33 72" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="129" cy="68" r="11" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.6"/>
+          <path d="M132 65 Q128 68 131 72" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
 
-          <!-- Head: Iconic Shinchan chubby potato-cheek silhouette -->
           <path d="M40 54
                    C40 22, 124 22, 124 56
                    C135 66, 136 93, 114 100
                    C96 105, 64 105, 45 96
                    C30 88, 30 66, 40 54 Z"
-            fill="#ffd3b6" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
+            fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.8" stroke-linejoin="round"/>
 
-          <!-- Short Buzzcut Hair with classic forehead curve -->
           <path d="M39 58
                    C38 22, 124 20, 124 57
                    C117 44, 104 37, 83 38
                    C62 37, 48 44, 39 58 Z"
-            fill="#111827"/>
+            fill="#1e1b4b"/>
 
           ${helmet}
           ${chocobiCrown}
 
-          <!-- Thick Signature Caterpillar Eyebrows (animated wiggle) -->
-          <path class="eyebrow-l" d="M47 47 Q61 38 73 48" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-          <path class="eyebrow-r" d="M90 48 Q103 38 117 47" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+          <path class="eyebrow-l" d="M47 47 Q61 38 73 48" fill="none" stroke="#1e1b4b" stroke-width="8" stroke-linecap="round"/>
+          <path class="eyebrow-r" d="M90 48 Q103 38 117 47" fill="none" stroke="#1e1b4b" stroke-width="8" stroke-linecap="round"/>
 
-          <!-- Big Expressive Cartoon Eyes + Blink + Cursor Tracking Pupils -->
           <g class="eye-blink">
-            <ellipse cx="62" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-            <ellipse cx="101" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+            <ellipse cx="62" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+            <ellipse cx="101" cy="66" rx="11" ry="11.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
             <g class="shinchan-pupil">
-              <circle cx="63" cy="66" r="5.5" fill="#111827"/>
-              <circle cx="102" cy="66" r="5.5" fill="#111827"/>
+              <circle cx="63" cy="66" r="5.5" fill="#1e1b4b"/>
+              <circle cx="102" cy="66" r="5.5" fill="#1e1b4b"/>
               <circle cx="65" cy="63.5" r="2.2" fill="#ffffff"/>
               <circle cx="104" cy="63.5" r="2.2" fill="#ffffff"/>
             </g>
           </g>
 
-          <!-- Cute Cheek Blush -->
-          <ellipse cx="45" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
-          <ellipse cx="118" cy="83" rx="8.5" ry="5" fill="#ff758f" opacity="0.55"/>
-
-          <!-- Mouth -->
+          <ellipse cx="45" cy="83" rx="8.5" ry="5" fill="#ff75b5" opacity="0.6"/>
+          <ellipse cx="118" cy="83" rx="8.5" ry="5" fill="#ff75b5" opacity="0.6"/>
           ${mouth}
         </g>
 
-        <!-- Left Arm -->
-        <path d="M51 108 L24 122 L31 134 L55 120" fill="#ffd3b6" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
-        <circle cx="26" cy="128" r="6.5" fill="#ffd3b6" stroke="#111827" stroke-width="3.2"/>
+        <path d="M51 108 L24 122 L31 134 L55 120" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="26" cy="128" r="6.5" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.2"/>
 
-        <!-- Right Waving Arm (animated) -->
         <g class="wave-arm">
-          <path d="M111 108 L142 86 L149 98 L116 120" fill="#ffd3b6" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
-          <circle cx="146" cy="91" r="7" fill="#ffd3b6" stroke="#111827" stroke-width="3.2"/>
+          <path d="M111 108 L142 86 L149 98 L116 120" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="146" cy="91" r="7" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.2"/>
         </g>
 
-        <!-- Classic Red T-Shirt -->
-        <path d="M51 102 L113 102 L120 144 L44 144 Z" fill="${shirtColor}" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
-        <!-- Shirt Sleeve Cuffs -->
-        <path d="M51 102 L38 111 L44 123 L54 117 Z" fill="${shirtColor}" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M113 102 L127 111 L121 123 L110 117 Z" fill="${shirtColor}" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
-        <!-- Action Badge on Chest -->
-        <circle cx="82" cy="123" r="9" fill="#ffd426" stroke="#111827" stroke-width="2.4"/>
-        <text x="82" y="127" text-anchor="middle" font-size="11" font-weight="900" fill="#111827">4D</text>
+        <path d="M51 102 L113 102 L120 144 L44 144 Z" fill="${shirtColor}" stroke="#1e1b4b" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M51 102 L38 111 L44 123 L54 117 Z" fill="${shirtColor}" stroke="#1e1b4b" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M113 102 L127 111 L121 123 L110 117 Z" fill="${shirtColor}" stroke="#1e1b4b" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="82" cy="123" r="9.5" fill="#ffffff" stroke="#1e1b4b" stroke-width="2.4"/>
+        <text x="82" y="127" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e1b4b">2D</text>
 
-        <!-- Yellow Shorts -->
         <path d="M44 144 L120 144 L122 167 L88 167 L82 156 L76 167 L42 167 Z"
-          fill="${shortsColor}" stroke="#111827" stroke-width="3.8" stroke-linejoin="round"/>
+          fill="${shortsColor}" stroke="#1e1b4b" stroke-width="3.8" stroke-linejoin="round"/>
 
-        <!-- Legs + White Socks + Yellow Shoes -->
-        <rect x="53" y="167" width="12" height="10" fill="#ffd3b6" stroke="#111827" stroke-width="3.2"/>
-        <rect x="99" y="167" width="12" height="10" fill="#ffd3b6" stroke="#111827" stroke-width="3.2"/>
-        <rect x="53" y="175" width="12" height="7" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-        <rect x="99" y="175" width="12" height="7" fill="#ffffff" stroke="#111827" stroke-width="3"/>
-        <ellipse cx="57" cy="186" rx="14" ry="7" fill="#ffd426" stroke="#111827" stroke-width="3.2"/>
-        <ellipse cx="107" cy="186" rx="14" ry="7" fill="#ffd426" stroke="#111827" stroke-width="3.2"/>
+        <rect x="53" y="167" width="12" height="10" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.2"/>
+        <rect x="99" y="167" width="12" height="10" fill="#ffd3b6" stroke="#1e1b4b" stroke-width="3.2"/>
+        <rect x="53" y="175" width="12" height="7" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+        <rect x="99" y="175" width="12" height="7" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+        <ellipse cx="57" cy="186" rx="14" ry="7" fill="#ff85bc" stroke="#1e1b4b" stroke-width="3.2"/>
+        <ellipse cx="107" cy="186" rx="14" ry="7" fill="#ff85bc" stroke="#1e1b4b" stroke-width="3.2"/>
       </svg>
     `;
   }
@@ -228,30 +212,23 @@
   function shiroSvg() {
     return `
       <svg viewBox="0 0 130 105" xmlns="http://www.w3.org/2000/svg" aria-label="Shiro Cartoon Puppy">
-        <!-- Wagging fluffy tail -->
-        <path class="shiro-tail" d="M92 60 Q114 44 110 64 Q106 76 92 72 Z" fill="#ffffff" stroke="#111827" stroke-width="3.2"/>
-        <!-- Cotton-puff cartoon body & head -->
+        <path class="shiro-tail" d="M92 60 Q114 44 110 64 Q106 76 92 72 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
         <path d="M24 68 C13 58, 20 38, 38 42 C46 25, 72 25, 80 42 C96 38, 106 54, 94 68 C100 81, 82 90, 66 85 C53 92, 30 88, 24 68 Z"
-          fill="#ffffff" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Floppy ears -->
-        <ellipse cx="32" cy="40" rx="10" ry="14" transform="rotate(-20 32 40)" fill="#ffffff" stroke="#111827" stroke-width="3.2"/>
-        <ellipse cx="82" cy="40" rx="10" ry="14" transform="rotate(20 82 40)" fill="#ffffff" stroke="#111827" stroke-width="3.2"/>
-        <!-- Sky-blue collar + golden bell -->
-        <path d="M39 68 Q57 76 75 68" fill="none" stroke="#0096ff" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="57" cy="75" r="5" fill="#ffd426" stroke="#111827" stroke-width="2.2"/>
-        <!-- Cute Eyes, Nose & Happy Tongue -->
-        <circle cx="47" cy="52" r="3.4" fill="#111827"/>
-        <circle cx="67" cy="52" r="3.4" fill="#111827"/>
+          fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse cx="32" cy="40" rx="10" ry="14" transform="rotate(-20 32 40)" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
+        <ellipse cx="82" cy="40" rx="10" ry="14" transform="rotate(20 82 40)" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
+        <path d="M39 68 Q57 76 75 68" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="57" cy="75" r="5" fill="#ff4d9d" stroke="#1e1b4b" stroke-width="2.2"/>
+        <circle cx="47" cy="52" r="3.4" fill="#1e1b4b"/>
+        <circle cx="67" cy="52" r="3.4" fill="#1e1b4b"/>
         <circle cx="48" cy="50.8" r="1.2" fill="#ffffff"/>
         <circle cx="68" cy="50.8" r="1.2" fill="#ffffff"/>
-        <ellipse cx="57" cy="58" rx="4.5" ry="3.2" fill="#111827"/>
-        <path d="M51 62 Q57 67 63 62" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M54 64 Q57 71 60 64 Z" fill="#ff758f" stroke="#111827" stroke-width="1.5"/>
+        <ellipse cx="57" cy="58" rx="4.5" ry="3.2" fill="#1e1b4b"/>
+        <path d="M51 62 Q57 67 63 62" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M54 64 Q57 71 60 64 Z" fill="#ff75b5" stroke="#1e1b4b" stroke-width="1.5"/>
       </svg>
     `;
   }
-
-  let currentCostume = "classic";
 
   function renderHeroAndMeta() {
     const { meta } = window.REPORT_DATA;
@@ -342,7 +319,7 @@
           .join("");
 
         return `
-          <article class="obs-card reveal-4d in-4d" data-tilt-4d id="${obs.id}">
+          <article class="obs-card reveal-2d in-2d" id="${obs.id}">
             <header class="obs-card-head">
               <div class="obs-title-group">
                 <span class="obs-num">${obs.number}</span>
@@ -362,7 +339,7 @@
               <div class="diagram-box">
                 <div class="diagram-head">
                   <span class="diagram-caption">${obs.figureCaption}</span>
-                  <span class="kicker-badge cyan" style="font-size:0.68rem;">4D Animated Flow</span>
+                  <span class="kicker-badge blue" style="font-size:0.68rem;">2D Animated Flow</span>
                 </div>
                 <div class="diagram-svg-wrap">
                   ${window.ShinchanDiagrams.render(obs.figureId)}
@@ -374,7 +351,7 @@
       })
       .join("");
 
-    window.Shinchan4D?.refreshTilt();
+    window.Shinchan2D?.refresh();
     bindCardDiagramSync();
   }
 
@@ -427,7 +404,7 @@
     document.getElementById("questions-grid").innerHTML = data.questionsForOwner
       .map(
         (q, idx) => `
-        <div class="question-card reveal-4d" data-tilt-4d>
+        <div class="question-card reveal-2d">
           <div class="q-num">Q${idx + 1}</div>
           <div>${q}</div>
         </div>
@@ -461,29 +438,26 @@
 
     const outcome = document.getElementById("retest-outcome");
     const completed = reproCount + nonCount;
-    window.Shinchan4D?.setTrialColors([...trialStates]);
+    window.Shinchan2D?.setTrialColors([...trialStates]);
     if (completed === 0) {
-      window.Shinchan4D?.setAccentMode("default");
       outcome.textContent =
         "Click the 5 trial buttons above to simulate the Figure 11 reproduction workflow across 5 attempts.";
     } else if (completed < 5) {
-      window.Shinchan4D?.setAccentMode("default");
       outcome.textContent = `${completed}/5 attempts logged (${reproCount} reproduced, ${nonCount} not reproduced). Complete all 5 attempts to reach the triage decision.`;
     } else if (reproCount === 5) {
-      window.Shinchan4D?.setAccentMode("repro");
-      window.Shinchan4D?.triggerActionBeam();
+      window.Shinchan2D?.triggerActionBeam();
       outcome.textContent =
         "Decision (5/5 reproduced): Mark reproducible; capture prompt, transcript, recording & action ID/log and share with product owner.";
     } else {
-      window.Shinchan4D?.setAccentMode("alert");
       outcome.textContent = `Decision (${reproCount}/5 reproduced): Mark pass or blocked; record open questions for the product/QA owner.`;
     }
   }
 
+  // ── Pokémon-style 2D Capsule Summon State Machine ─────────────────────────
   function summonShinchanStage() {
     const summonStage = document.getElementById("summon-stage");
     const mainCapsule = document.getElementById("main-capsule");
-    const stageCard = document.getElementById("stage-4d-card");
+    const stageCard = document.getElementById("stage-2d-card");
     if (isOpening || isSummoned || !summonStage) return;
     isOpening = true;
 
@@ -491,7 +465,6 @@
     window.ShinchanAudio?.playBallWobble();
     if (mainCapsule) mainCapsule.classList.add("ball-shaking");
 
-    // Phase 1: Capsule shaking -> split open + light pillar + 75-particle burst
     setTimeout(() => {
       if (mainCapsule) mainCapsule.classList.remove("ball-shaking");
       summonStage.className = "hero-summon-col stage-opening";
@@ -506,17 +479,16 @@
       spawnBurst(cx, cy, null, 75);
       window.ShinchanAudio?.playBallRelease();
 
-      // Phase 2: Materialize Shinchan 4D Stage Card
       setTimeout(() => {
         summonStage.className = "hero-summon-col stage-opened";
         isSummoned = true;
         isOpening = false;
-        window.Shinchan4D?.resize();
-        window.Shinchan4D?.triggerActionBeam();
+        window.Shinchan2D?.resize();
+        window.Shinchan2D?.triggerActionBeam();
         window.ShinchanAudio?.playVictoryJingle();
 
         setTimeout(() => {
-          if (stageCard) burstFromElement(stageCard, "#0096ff", 28);
+          if (stageCard) burstFromElement(stageCard, "#38bdf8", 30);
         }, 180);
       }, 420);
     }, 380);
@@ -537,12 +509,11 @@
     summonStage.className = "hero-summon-col stage-opened";
     isSummoned = true;
     isOpening = false;
-    window.Shinchan4D?.resize();
+    window.Shinchan2D?.resize();
     window.ShinchanAudio?.playVictoryJingle();
   }
 
   function bindInteractions() {
-    // 3D Capsule Summon Controls (Pokémon-portfolio style)
     document.querySelector(".capsule-box")?.addEventListener("click", () => {
       if (!isSummoned) summonShinchanStage();
     });
@@ -557,7 +528,7 @@
     document.getElementById("skip-summon-btn")?.addEventListener("click", skipSummonStage);
 
     document.getElementById("floating-capsule")?.addEventListener("click", (e) => {
-      burstFromElement(e.currentTarget, "#ef3340", 30);
+      burstFromElement(e.currentTarget, "#ff4d9d", 30);
       window.ShinchanAudio?.playBallClick();
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => {
@@ -586,7 +557,7 @@
         btn.classList.add("active");
         const shinchanEl = document.getElementById("shinchan-actor");
         if (shinchanEl) shinchanEl.innerHTML = shinchanSvg(currentCostume, false);
-        burstFromElement(btn, currentCostume === "actionmask" ? "#0096ff" : currentCostume === "chocobi" ? "#ff5ca8" : "#ef3340", 30);
+        burstFromElement(btn, currentCostume === "actionmask" ? "#38bdf8" : "#ff4d9d", 30);
         window.ShinchanAudio?.playChocobiPop();
       });
     });
@@ -600,35 +571,28 @@
       });
     }
 
-    document.querySelectorAll("[data-shape]").forEach((btn) => {
+    document.querySelectorAll("[data-scene]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-shape]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-scene]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        window.Shinchan4D?.setShape(btn.dataset.shape);
-        burstFromElement(btn, "#ffd426", 24);
+        window.Shinchan2D?.setSceneMode(btn.dataset.scene);
+        burstFromElement(btn, "#38bdf8", 24);
         window.ShinchanAudio?.playChocobiPop();
       });
     });
 
-    const wSlider = document.getElementById("w-slice-slider");
-    if (wSlider) {
-      wSlider.addEventListener("input", (e) => {
-        window.Shinchan4D?.setWOffset(e.target.value);
-      });
-    }
-
-    const speedSlider = document.getElementById("speed-4d-slider");
+    const speedSlider = document.getElementById("speed-2d-slider");
     if (speedSlider) {
       speedSlider.addEventListener("input", (e) => {
-        window.Shinchan4D?.setTimeSpeed(e.target.value);
+        window.Shinchan2D?.setSpeed(e.target.value);
       });
     }
 
-    const pauseBtn = document.getElementById("pause-4d-btn");
+    const pauseBtn = document.getElementById("pause-2d-btn");
     if (pauseBtn) {
       pauseBtn.addEventListener("click", () => {
-        const paused = window.Shinchan4D?.togglePause();
-        pauseBtn.textContent = paused ? "Resume 4D" : "Pause 4D";
+        const paused = window.Shinchan2D?.togglePause();
+        pauseBtn.textContent = paused ? "Resume 2D" : "Pause 2D";
       });
     }
 
@@ -637,9 +601,9 @@
         summonShinchanStage();
         return;
       }
-      window.Shinchan4D?.triggerActionBeam();
+      window.Shinchan2D?.triggerActionBeam();
       window.ShinchanAudio?.playActionBeam();
-      const stageCard = document.getElementById("stage-4d-card");
+      const stageCard = document.getElementById("stage-2d-card");
       if (stageCard) burstFromElement(stageCard, null, 42);
       quipIdx = (quipIdx + 1) % SHINCHAN_QUIPS.length;
       const bubble = document.getElementById("shinchan-bubble");
@@ -669,40 +633,77 @@
     document.getElementById("action-beam-btn")?.addEventListener("click", fireBeam);
     document.getElementById("shinchan-actor")?.addEventListener("click", fireBeam);
 
+    function updateScenePills(sceneKey) {
+      document.querySelectorAll("[data-scene]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.scene === sceneKey);
+      });
+    }
+
     document.querySelectorAll("[data-obs-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-obs-filter]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.obsFilter;
         renderObservations();
+        burstFromElement(btn, "#ff4d9d", 20);
         window.ShinchanAudio?.playChocobiPop();
 
-        // Smart 4D reaction to selected QA filter
         if (currentFilter === "first") {
-          window.Shinchan4D?.setShape("orthoplex");
-          window.Shinchan4D?.setAccentMode("alert");
-          updateShapePills("orthoplex");
+          window.Shinchan2D?.setSceneMode("bugs");
+          updateScenePills("bugs");
           const bubble = document.getElementById("shinchan-bubble");
           if (bubble) bubble.textContent = "Triage First Alert! Checking Obs 5 & Obs 6!";
         } else if (currentFilter === "async" || currentFilter === "control") {
-          window.Shinchan4D?.setShape("torus");
-          window.Shinchan4D?.setAccentMode("default");
-          updateShapePills("torus");
+          window.Shinchan2D?.setSceneMode("action");
+          updateScenePills("action");
         } else {
-          window.Shinchan4D?.setShape("tesseract");
-          window.Shinchan4D?.setAccentMode("default");
-          updateShapePills("tesseract");
+          window.Shinchan2D?.setSceneMode("chocobi");
+          updateScenePills("chocobi");
         }
       });
     });
 
-    function updateShapePills(shapeKey) {
-      document.querySelectorAll("[data-shape]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.shape === shapeKey);
+    document.querySelectorAll("[data-time-phase]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-time-phase]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTimePhase = btn.dataset.timePhase;
+        renderObservations();
+        window.ShinchanAudio?.playChocobiPop();
       });
-    }
+    });
 
-    // Smooth cartoon head & eye rig + smart scroll progress bar
+    document.querySelectorAll(".trial-btn").forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const cur = trialStates[idx];
+        trialStates[idx] = cur === null ? true : cur === true ? false : null;
+        updateRetestSimulatorUI();
+        burstFromElement(btn, trialStates[idx] ? "#38bdf8" : "#ff4d9d", 20);
+        window.ShinchanAudio?.playRetestStep(idx);
+      });
+    });
+
+    document.getElementById("reset-trials-btn")?.addEventListener("click", () => {
+      trialStates = [null, null, null, null, null];
+      updateRetestSimulatorUI();
+    });
+
+    document.getElementById("copy-questions-btn")?.addEventListener("click", async (e) => {
+      const text = window.REPORT_DATA.questionsForOwner
+        .map((q, i) => `${i + 1}. ${q}`)
+        .join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        e.target.textContent = "Copied 7 Questions!";
+        setTimeout(() => {
+          e.target.textContent = "Copy All 7 Questions";
+        }, 2000);
+      } catch {
+        e.target.textContent = "Copy manually from cards";
+      }
+    });
+
+    // Smooth 2D cartoon head & eye tracking
     let headTargetRot = 0;
     let headCurRot = 0;
     window.addEventListener("pointermove", (e) => {
@@ -734,45 +735,6 @@
       },
       { passive: true }
     );
-
-    document.querySelectorAll("[data-time-phase]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-time-phase]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTimePhase = btn.dataset.timePhase;
-        renderObservations();
-        window.ShinchanAudio?.playChocobiPop();
-      });
-    });
-
-    document.querySelectorAll(".trial-btn").forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        const cur = trialStates[idx];
-        trialStates[idx] = cur === null ? true : cur === true ? false : null;
-        updateRetestSimulatorUI();
-        window.ShinchanAudio?.playRetestStep(idx);
-      });
-    });
-
-    document.getElementById("reset-trials-btn")?.addEventListener("click", () => {
-      trialStates = [null, null, null, null, null];
-      updateRetestSimulatorUI();
-    });
-
-    document.getElementById("copy-questions-btn")?.addEventListener("click", async (e) => {
-      const text = window.REPORT_DATA.questionsForOwner
-        .map((q, i) => `${i + 1}. ${q}`)
-        .join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        e.target.textContent = "Copied 7 Questions!";
-        setTimeout(() => {
-          e.target.textContent = "Copy All 7 Questions";
-        }, 2000);
-      } catch {
-        e.target.textContent = "Copy manually from cards";
-      }
-    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -782,6 +744,6 @@
     renderImpactTriageQuestions();
     updateRetestSimulatorUI();
     bindInteractions();
-    window.Shinchan4D?.init();
+    window.Shinchan2D?.init();
   });
 })();
