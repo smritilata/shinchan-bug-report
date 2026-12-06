@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body data-costume="classic">
+    <!-- Full-screen Particle Burst Canvas (Pokémon-portfolio style) -->
+    <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
     <!-- Top Sticky Nav -->
     <header class="top-nav">
       <div class="top-nav-inner">
@@ -39,7 +42,7 @@
           <button class="btn-chip active" type="button" data-costume-btn="classic">Shinchan</button>
           <button class="btn-chip" type="button" data-costume-btn="actionmask">Action Mask</button>
           <button class="btn-chip" type="button" data-costume-btn="chocobi">Chocobi</button>
-          <button class="btn-chip" type="button" id="sfx-toggle-btn">SFX: OFF</button>
+          <button class="btn-chip active" type="button" id="sfx-toggle-btn">🔊 SFX</button>
         </div>
       </div>
       <div class="scroll-progress-track" aria-hidden="true">
@@ -85,42 +88,114 @@
           </div>
         </div>
 
-        <!-- Live 4D Polytope & Mascot Stage -->
-        <div class="stage-4d-card" data-tilt-4d>
-          <div class="stage-4d-viewport">
-            <canvas id="hyper-canvas-4d"></canvas>
-            <div class="speech-bubble-4d" id="shinchan-bubble">
-              Action Beam QA! Drag the 4D Tesseract or click me for QA tips!
+        <!-- Right Hero Column: Pokémon-style 3D Summon Stage -> Shinchan 4D Stage -->
+        <div class="hero-summon-col stage-closed" id="summon-stage">
+          <!-- 3D Shinchan Action-Chocobi Capsule (Closed & Opening states) -->
+          <div class="capsule-assembly-wrapper" id="capsule-wrapper">
+            <div class="summon-light-pillar" id="light-pillar"></div>
+
+            <div class="capsule-box">
+              <div
+                class="capsule-3d"
+                id="main-capsule"
+                role="button"
+                tabindex="0"
+                title="Click Action Capsule to Summon Shinchan 4D QA!"
+              >
+                <div class="capsule-energy-ring"></div>
+
+                <!-- Upper Shinchan Crimson Shell -->
+                <div class="capsule-shell shell-top">
+                  <div class="shell-reflection"></div>
+                </div>
+
+                <!-- Equator Belt & Central Action Star Latch -->
+                <div class="capsule-equator">
+                  <div class="equator-band"></div>
+                  <div class="center-latch-wrapper">
+                    <div class="latch-outer-ring">
+                      <div class="latch-button" id="capsule-button">
+                        <div class="button-led"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Lower Shinchan Sunshine Yellow Shell -->
+                <div class="capsule-shell shell-bottom">
+                  <div class="shell-shadow"></div>
+                </div>
+
+                <div class="capsule-ground-shadow"></div>
+              </div>
             </div>
-            <div class="shinchan-stage-actor" id="shinchan-actor" title="Click Shinchan for 4D Action Beam!"></div>
-            <div class="shiro-stage-actor" id="shiro-actor"></div>
-            <div class="comic-pop-badge" id="comic-pop-badge">ZAP! 4D BEAM!</div>
-            <div class="hyper-telemetry" id="hyper-telemetry">XW:0.00 | YW:0.00 | W:+0.00</div>
+
+            <div class="summon-prompt-box">
+              <button class="throw-capsule-btn" id="trigger-summon-btn" type="button">
+                <span>⚡</span>
+                <span>CLICK TO SUMMON SHINCHAN 4D</span>
+              </button>
+              <div class="summon-hint-group">
+                <span class="summon-hint">Click Capsule or Press Space</span>
+                <span class="hint-divider">&bull;</span>
+                <button class="skip-summon-btn" id="skip-summon-btn" type="button">
+                  Instant view stage &rarr;
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="controls-4d">
-            <div class="shape-pills">
-              <button class="shape-pill active" type="button" data-shape="tesseract">
-                4D Tesseract
-              </button>
-              <button class="shape-pill" type="button" data-shape="orthoplex">
-                4D Action Crystal (16-Cell)
-              </button>
-              <button class="shape-pill" type="button" data-shape="torus">
-                4D Chocobi Torus
+          <!-- Summoned Shinchan 4D Stage Card (Opened state) -->
+          <div class="summoned-stage-wrapper" id="summoned-stage-wrapper">
+            <div class="stage-action-bar">
+              <button
+                id="replay-summon-btn"
+                class="resummon-pill"
+                type="button"
+                title="Return to Capsule & Re-Summon"
+              >
+                <span>⚡</span>
+                <span>Return to Capsule &amp; Re-Summon</span>
               </button>
             </div>
 
-            <div class="sliders-4d">
-              <label class="slider-box">
-                <span>4th Dimension W-Slice</span>
-                <input id="w-slice-slider" type="range" min="-1.6" max="1.6" step="0.05" value="0" />
-              </label>
-              <label class="slider-box">
-                <span>Time Axis Warp (T-Speed)</span>
-                <input id="speed-4d-slider" type="range" min="0" max="2.5" step="0.1" value="1" />
-              </label>
-              <button class="btn-chip" type="button" id="pause-4d-btn">Pause 4D</button>
+            <div class="stage-4d-card" id="stage-4d-card" data-tilt-4d>
+              <div class="stage-4d-viewport">
+                <canvas id="hyper-canvas-4d"></canvas>
+                <div class="speech-bubble-4d" id="shinchan-bubble">
+                  Action Beam QA! Drag the 4D Tesseract or click me for QA tips!
+                </div>
+                <div class="shinchan-stage-actor" id="shinchan-actor" title="Click Shinchan for 4D Action Beam!"></div>
+                <div class="shiro-stage-actor" id="shiro-actor"></div>
+                <div class="comic-pop-badge" id="comic-pop-badge">ZAP! 4D BEAM!</div>
+                <div class="hyper-telemetry" id="hyper-telemetry">XW:0.00 | YW:0.00 | W:+0.00</div>
+              </div>
+
+              <div class="controls-4d">
+                <div class="shape-pills">
+                  <button class="shape-pill active" type="button" data-shape="tesseract">
+                    4D Tesseract
+                  </button>
+                  <button class="shape-pill" type="button" data-shape="orthoplex">
+                    4D Action Crystal (16-Cell)
+                  </button>
+                  <button class="shape-pill" type="button" data-shape="torus">
+                    4D Chocobi Torus
+                  </button>
+                </div>
+
+                <div class="sliders-4d">
+                  <label class="slider-box">
+                    <span>4th Dimension W-Slice</span>
+                    <input id="w-slice-slider" type="range" min="-1.6" max="1.6" step="0.05" value="0" />
+                  </label>
+                  <label class="slider-box">
+                    <span>Time Axis Warp (T-Speed)</span>
+                    <input id="speed-4d-slider" type="range" min="0" max="2.5" step="0.1" value="1" />
+                  </label>
+                  <button class="btn-chip" type="button" id="pause-4d-btn">Pause 4D</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -406,6 +481,20 @@
         Shinchan × 4D Exploratory QA Portfolio — Backdoor AI Agent Behaviour, Reliability &amp; Workflow Observations
       </p>
     </footer>
+
+    <!-- Floating Re-Summon Action Capsule (Pokémon-portfolio style) -->
+    <button
+      class="floating-capsule-btn"
+      id="floating-capsule"
+      type="button"
+      title="Scroll to top & Replay Shinchan 4D Summon!"
+      aria-label="Replay Shinchan 4D Summon"
+    >
+      <span class="mini-cap-top"></span>
+      <span class="mini-cap-belt"></span>
+      <span class="mini-cap-bottom"></span>
+      <span class="mini-cap-core">⚡</span>
+    </button>
 
     <script src="./data.js"></script>
     <script src="./diagrams.js"></script>

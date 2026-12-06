@@ -250,6 +250,10 @@
     let lastTs = performance.now();
 
     function frame(ts) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 10 && Math.abs(rect.width - width) > 2) {
+        resize();
+      }
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
 
@@ -618,6 +622,10 @@
       initHero4DCanvas();
       init4DTilt();
       init4DScrollReveal();
+    },
+    resize() {
+      const canvas = document.getElementById("hyper-canvas-4d");
+      if (canvas) window.dispatchEvent(new Event("resize"));
     },
     refreshTilt() {
       init4DTilt();

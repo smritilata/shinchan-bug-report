@@ -25,6 +25,93 @@
   let currentFilter = "all";
   let currentTimePhase = "all";
   let trialStates = [null, null, null, null, null];
+  let isOpening = false;
+  let isSummoned = false;
+
+  // ── Full-Screen Particle Canvas Burst Engine (Pokémon-portfolio style) ─────
+  const burstCanvas = document.getElementById("burst-canvas");
+  const burstCtx = burstCanvas ? burstCanvas.getContext("2d") : null;
+  let burstParticles = [];
+  let burstAnimId = null;
+
+  function resizeBurstCanvas() {
+    if (!burstCanvas) return;
+    burstCanvas.width = window.innerWidth;
+    burstCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeBurstCanvas);
+  resizeBurstCanvas();
+
+  class BurstParticle {
+    constructor(x, y, customColor) {
+      this.x = x;
+      this.y = y;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 10 + 4;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.radius = Math.random() * 4.5 + 2.2;
+      this.life = 1.0;
+      this.decay = Math.random() * 0.024 + 0.015;
+      const palette = ["#ef3340", "#ffd426", "#0096ff", "#10b981", "#ff5ca8", "#ffffff"];
+      this.color = customColor || palette[Math.floor(Math.random() * palette.length)];
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.13;
+      this.vx *= 0.97;
+      this.life -= this.decay;
+    }
+
+    draw(ctx) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, this.life);
+      ctx.fillStyle = this.color;
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 1.1;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function spawnBurst(originX, originY, color = null, count = 48) {
+    if (!burstCtx) return;
+    for (let i = 0; i < count; i++) {
+      burstParticles.push(new BurstParticle(originX, originY, color));
+    }
+    if (!burstAnimId) {
+      renderBurstParticles();
+    }
+  }
+
+  function renderBurstParticles() {
+    if (!burstCtx || !burstCanvas) return;
+    burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+    burstParticles = burstParticles.filter((p) => p.life > 0);
+    burstParticles.forEach((p) => {
+      p.update();
+      p.draw(burstCtx);
+    });
+    if (burstParticles.length > 0) {
+      burstAnimId = requestAnimationFrame(renderBurstParticles);
+    } else {
+      burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+      burstAnimId = null;
+    }
+  }
+
+  function burstFromElement(el, color = null, count = 30) {
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, color, count);
+  }
 
   function shinchanSvg(costume = "classic", excited = false) {
     const shirtColor =
@@ -393,7 +480,104 @@
     }
   }
 
+  function summonShinchanStage() {
+    const summonStage = document.getElementById("summon-stage");
+    const mainCapsule = document.getElementById("main-capsule");
+    const stageCard = document.getElementById("stage-4d-card");
+    if (isOpening || isSummoned || !summonStage) return;
+    isOpening = true;
+
+    window.ShinchanAudio?.playBallClick();
+    window.ShinchanAudio?.playBallWobble();
+    if (mainCapsule) mainCapsule.classList.add("ball-shaking");
+
+    // Phase 1: Capsule shaking -> split open + light pillar + 75-particle burst
+    setTimeout(() => {
+      if (mainCapsule) mainCapsule.classList.remove("ball-shaking");
+      summonStage.className = "hero-summon-col stage-opening";
+
+      let cx = window.innerWidth * 0.7;
+      let cy = 320;
+      if (mainCapsule) {
+        const rect = mainCapsule.getBoundingClientRect();
+        cx = rect.left + rect.width / 2;
+        cy = rect.top + rect.height / 2;
+      }
+      spawnBurst(cx, cy, null, 75);
+      window.ShinchanAudio?.playBallRelease();
+
+      // Phase 2: Materialize Shinchan 4D Stage Card
+      setTimeout(() => {
+        summonStage.className = "hero-summon-col stage-opened";
+        isSummoned = true;
+        isOpening = false;
+        window.Shinchan4D?.resize();
+        window.Shinchan4D?.triggerActionBeam();
+        window.ShinchanAudio?.playVictoryJingle();
+
+        setTimeout(() => {
+          if (stageCard) burstFromElement(stageCard, "#0096ff", 28);
+        }, 180);
+      }, 420);
+    }, 380);
+  }
+
+  function resetSummonStage() {
+    const summonStage = document.getElementById("summon-stage");
+    if (!summonStage) return;
+    summonStage.className = "hero-summon-col stage-closed";
+    isSummoned = false;
+    isOpening = false;
+    window.ShinchanAudio?.playBallClick();
+  }
+
+  function skipSummonStage() {
+    const summonStage = document.getElementById("summon-stage");
+    if (!summonStage) return;
+    summonStage.className = "hero-summon-col stage-opened";
+    isSummoned = true;
+    isOpening = false;
+    window.Shinchan4D?.resize();
+    window.ShinchanAudio?.playVictoryJingle();
+  }
+
   function bindInteractions() {
+    // 3D Capsule Summon Controls (Pokémon-portfolio style)
+    document.querySelector(".capsule-box")?.addEventListener("click", () => {
+      if (!isSummoned) summonShinchanStage();
+    });
+    document.getElementById("main-capsule")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!isSummoned) summonShinchanStage();
+      }
+    });
+    document.getElementById("trigger-summon-btn")?.addEventListener("click", summonShinchanStage);
+    document.getElementById("replay-summon-btn")?.addEventListener("click", resetSummonStage);
+    document.getElementById("skip-summon-btn")?.addEventListener("click", skipSummonStage);
+
+    document.getElementById("floating-capsule")?.addEventListener("click", (e) => {
+      burstFromElement(e.currentTarget, "#ef3340", 30);
+      window.ShinchanAudio?.playBallClick();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        if (!isSummoned) {
+          summonShinchanStage();
+        } else {
+          resetSummonStage();
+          setTimeout(summonShinchanStage, 320);
+        }
+      }, 360);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.code === "Space" && !isSummoned && window.scrollY < 380 && tag !== "INPUT" && tag !== "TEXTAREA") {
+        e.preventDefault();
+        summonShinchanStage();
+      }
+    });
+
     document.querySelectorAll("[data-costume-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentCostume = btn.dataset.costumeBtn;
@@ -402,6 +586,7 @@
         btn.classList.add("active");
         const shinchanEl = document.getElementById("shinchan-actor");
         if (shinchanEl) shinchanEl.innerHTML = shinchanSvg(currentCostume, false);
+        burstFromElement(btn, currentCostume === "actionmask" ? "#0096ff" : currentCostume === "chocobi" ? "#ff5ca8" : "#ef3340", 30);
         window.ShinchanAudio?.playChocobiPop();
       });
     });
@@ -411,7 +596,7 @@
       sfxBtn.addEventListener("click", () => {
         const on = window.ShinchanAudio?.toggle();
         sfxBtn.classList.toggle("active", on);
-        sfxBtn.textContent = on ? "SFX: ON" : "SFX: OFF";
+        sfxBtn.textContent = on ? "🔊 SFX" : "🔇 Muted";
       });
     }
 
@@ -420,6 +605,7 @@
         document.querySelectorAll("[data-shape]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         window.Shinchan4D?.setShape(btn.dataset.shape);
+        burstFromElement(btn, "#ffd426", 24);
         window.ShinchanAudio?.playChocobiPop();
       });
     });
@@ -447,8 +633,14 @@
     }
 
     function fireBeam() {
+      if (!isSummoned) {
+        summonShinchanStage();
+        return;
+      }
       window.Shinchan4D?.triggerActionBeam();
       window.ShinchanAudio?.playActionBeam();
+      const stageCard = document.getElementById("stage-4d-card");
+      if (stageCard) burstFromElement(stageCard, null, 42);
       quipIdx = (quipIdx + 1) % SHINCHAN_QUIPS.length;
       const bubble = document.getElementById("shinchan-bubble");
       if (bubble) bubble.textContent = SHINCHAN_QUIPS[quipIdx];
