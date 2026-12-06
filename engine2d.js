@@ -161,7 +161,7 @@
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "800 16px 'Fredoka', sans-serif";
+      ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       const text = state.sceneMode === "action" ? "BEAM!" : state.sceneMode === "bugs" ? "QA!" : "GO!";

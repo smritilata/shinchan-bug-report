@@ -27,8 +27,8 @@
   --shadow-comic: 6px 6px 0px #1e1b4b;
   --shadow-comic-sm: 4px 4px 0px #1e1b4b;
 
-  --font-display: "Fredoka", "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -64,6 +64,7 @@ body {
   background-size: 22px 22px, 100% 100%, 100% 100%;
   line-height: 1.62;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 #burst-canvas {
@@ -294,31 +295,30 @@ article[id] {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.15rem);
-  line-height: 1.1;
-  margin: 0 0 12px;
-  color: var(--ink);
+  font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  color: #0f172a;
 }
 
 .hero-title .highlight-pink {
-  background: #fbcfe8;
-  color: var(--ink);
-  padding: 0 10px;
-  border-radius: 12px;
-  border: 2.5px solid var(--ink);
-  display: inline-block;
-  transform: rotate(-1deg);
+  color: #db2777;
+  background: linear-gradient(180deg, transparent 62%, #fce7f3 62%);
+  padding: 0 3px;
 }
 
 .hero-title .highlight-blue {
-  color: var(--blue-deep);
-  text-decoration: underline wavy var(--pink-main) 3.5px;
-  text-underline-offset: 6px;
+  color: #0284c7;
+  background: linear-gradient(180deg, transparent 62%, #e0f2fe 62%);
+  padding: 0 3px;
 }
 
 .hero-subtitle {
-  font-size: 1.02rem;
-  color: var(--ink-muted);
+  font-size: 1.05rem;
+  color: #334155;
+  line-height: 1.65;
   margin: 0 0 18px;
   max-width: 630px;
 }
@@ -1024,9 +1024,12 @@ article[id] {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
   margin: 0;
-  line-height: 1.15;
+  line-height: 1.2;
+  color: #0f172a;
 }
 
 .section-desc {
