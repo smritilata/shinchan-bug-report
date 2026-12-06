@@ -216,20 +216,20 @@
 
     const shinchanEl = document.getElementById("shinchan-actor");
     if (shinchanEl) {
-      shinchanEl.innerHTML = `<img id="shinchan-hero-img" src="./assets/shinchan-hero.jpg" alt="Shinchan character illustration" />`;
-      applyCleanCutout(document.getElementById("shinchan-hero-img"), "./assets/shinchan-hero.jpg");
+      shinchanEl.innerHTML = `<img id="shinchan-hero-img" src="./assets/shinchan-hero.jpg?v=20261206-6" alt="Shinchan character illustration" />`;
+      applyCleanCutout(document.getElementById("shinchan-hero-img"), "./assets/shinchan-hero.jpg?v=20261206-6");
     }
 
     const shiroEl = document.getElementById("shiro-actor");
     if (shiroEl) {
-      shiroEl.innerHTML = `<img id="shiro-pet-img" src="./assets/shiro-pet.jpg" alt="Shiro puppy illustration" />`;
-      applyCleanCutout(document.getElementById("shiro-pet-img"), "./assets/shiro-pet.jpg");
+      shiroEl.innerHTML = `<img id="shiro-pet-img" src="./assets/shiro-pet.jpg?v=20261206-6" alt="Shiro puppy illustration" />`;
+      applyCleanCutout(document.getElementById("shiro-pet-img"), "./assets/shiro-pet.jpg?v=20261206-6");
     }
 
     const profileAvatar = document.getElementById("profile-shinchan-avatar");
     if (profileAvatar) {
-      profileAvatar.innerHTML = `<img id="profile-hero-img" class="profile-avatar-img" src="./assets/shinchan-hero.jpg" alt="Shinchan QA Avatar" />`;
-      applyCleanCutout(document.getElementById("profile-hero-img"), "./assets/shinchan-hero.jpg");
+      profileAvatar.innerHTML = `<img id="profile-hero-img" class="profile-avatar-img" src="./assets/shinchan-hero.jpg?v=20261206-6" alt="Shinchan QA Avatar" />`;
+      applyCleanCutout(document.getElementById("profile-hero-img"), "./assets/shinchan-hero.jpg?v=20261206-6");
     }
   }
 
