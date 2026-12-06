@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shinchan QA Portfolio — Backdoor AI Exploratory Report | Smritilata Sarkar</title>
+    <title>Shinchan Bug Report — Backdoor AI Exploratory QA Report | Smritilata Sarkar</title>
     <meta
       name="description"
-      content="Interactive Shinchan-themed Cartoon QA portfolio presenting Smritilata Sarkar's Exploratory QA Testing Report on the Backdoor AI agent."
+      content="Exploratory QA Testing Report on Backdoor AI prepared by Smritilata Sarkar — clean Shinchan QA Bug Report presentation."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,20 +14,17 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=20261206-7" />
+    <link rel="stylesheet" href="./style.css?v=20261206-8" />
   </head>
-  <body data-costume="classic">
-    <!-- Full-screen Particle Burst Canvas (Pokémon-portfolio style) -->
-    <canvas id="burst-canvas" aria-hidden="true"></canvas>
-
+  <body>
     <!-- Top Sticky Nav -->
     <header class="top-nav">
       <div class="top-nav-inner">
         <a class="brand-badge" href="#top">
           <span class="brand-pill" aria-hidden="true">
-            <img src="./assets/shinchan-hero.jpg?v=20261206-6" alt="" />
+            <img src="./assets/shinchan-hero.jpg?v=20261206-8" alt="" />
           </span>
-          <span>Shinchan QA Portfolio</span>
+          <span>Shinchan Bug Report</span>
         </a>
 
         <nav class="nav-links" aria-label="Report sections">
@@ -39,161 +36,71 @@
           <a href="#retest">Retest Lab</a>
           <a href="#questions">Owner Q&amp;A</a>
         </nav>
-
-        <div class="nav-controls">
-          <button class="btn-chip active" type="button" data-costume-btn="classic">Pink &amp; Blue</button>
-          <button class="btn-chip" type="button" data-costume-btn="actionmask">Blue</button>
-          <button class="btn-chip" type="button" data-costume-btn="chocobi">Pink</button>
-          <button class="btn-chip active" type="button" id="sfx-toggle-btn">🔊 SFX</button>
-        </div>
-      </div>
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
       </div>
     </header>
 
-    <!-- 2D White & Pink-Blue Cartoon Hero -->
-    <section class="hero-2d" id="top">
-      <div class="hero-clouds" aria-hidden="true">
-        <svg class="cartoon-cloud c1" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
-          <path d="M25 56 C10 56, 8 36, 24 34 C26 16, 54 12, 66 26 C80 14, 108 20, 108 38 C124 38, 126 56, 108 56 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
-        </svg>
-        <svg class="cartoon-cloud c2" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
-          <path d="M25 56 C10 56, 8 36, 24 34 C26 16, 54 12, 66 26 C80 14, 108 20, 108 38 C124 38, 126 56, 108 56 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
-        </svg>
-      </div>
+    <!-- Clean White & Sky-Blue Hero -->
+    <section class="hero-section" id="top">
       <div class="hero-inner">
         <div>
           <div class="kicker-row">
             <span class="kicker-badge">AI AGENT • Exploratory QA Testing Report</span>
-            <span class="kicker-badge blue">Cartoon Edition</span>
+            <span class="kicker-badge outline">Backdoor AI</span>
           </div>
           <h1 class="hero-title">
-            <span class="highlight-pink">Backdoor AI</span> — Agent Behaviour,
+            <span class="highlight-blue">Backdoor AI</span> — Agent Behaviour,
             <span class="highlight-blue">Reliability</span> &amp; Workflow Observations
           </h1>
           <p class="hero-subtitle">
-            Kasukabe QA Defense Force Case Study Portfolio — presenting independent black-box
-            exploratory observations, 11 animated flow diagrams, triage tiers, and a 5-attempt
-            retest lab prepared by <strong>Smritilata Sarkar</strong>.
+            Independent black-box exploratory QA report covering six observed behaviours, one
+            proposed validation scenario, 11 system-flow diagrams, triage tiers, and a 5-attempt
+            retest gate prepared by <strong>Smritilata Sarkar</strong>.
           </p>
 
           <div class="report-meta-grid" id="report-meta-grid"></div>
 
           <div class="hero-cta-row">
-            <button class="btn-action-beam" type="button" id="action-beam-btn">
-              ⚡ Fire Action Beam
-            </button>
-            <a class="btn-action-beam secondary" href="#observations">
-              Explore 7 Observations ↓
-            </a>
+            <a class="btn-primary-blue" href="#observations">Explore 7 Observations ↓</a>
+            <a class="btn-secondary-white" href="#retest">Open 5-Trial Retest Gate</a>
           </div>
         </div>
 
-        <!-- Right Hero Column: Pokémon-style 2D Capsule Summon -> Shinchan 2D Stage -->
-        <div class="hero-summon-col stage-closed" id="summon-stage">
-          <!-- 2D Shinchan Pink & Blue Capsule (Closed & Opening states) -->
-          <div class="capsule-assembly-wrapper" id="capsule-wrapper">
-            <div class="summon-light-pillar" id="light-pillar"></div>
-
-            <div class="capsule-box">
-              <div
-                class="capsule-2d"
-                id="main-capsule"
-                role="button"
-                tabindex="0"
-                title="Click Capsule to Summon Shinchan QA!"
-              >
-                <div class="capsule-energy-ring"></div>
-
-                <!-- Upper Pink Shell -->
-                <div class="capsule-shell shell-top">
-                  <div class="shell-reflection"></div>
-                </div>
-
-                <!-- Equator Belt & Central Release Button -->
-                <div class="capsule-equator">
-                  <div class="equator-band"></div>
-                  <div class="center-latch-wrapper">
-                    <div class="latch-outer-ring">
-                      <div class="latch-button" id="capsule-button">
-                        <div class="button-led"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Lower Sky-Blue Shell -->
-                <div class="capsule-shell shell-bottom">
-                  <div class="shell-shadow"></div>
-                </div>
-
-                <div class="capsule-ground-shadow"></div>
-              </div>
+        <!-- Clean Shinchan & Shiro QA Report Card (No Pink, No 2D/4D Animations) -->
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <span class="card-tag">QA REPORT #001</span>
+              <h2 class="card-name">Smritilata Sarkar</h2>
+              <span class="card-sub">Conversational AI &amp; LLM QA</span>
             </div>
-
-            <div class="summon-prompt-box">
-              <button class="throw-capsule-btn" id="trigger-summon-btn" type="button">
-                <span>⚡</span>
-                <span>CLICK TO SUMMON SHINCHAN</span>
-              </button>
-              <div class="summon-hint-group">
-                <span class="summon-hint">Click Capsule or Press Space</span>
-                <span class="hint-divider">&bull;</span>
-                <button class="skip-summon-btn" id="skip-summon-btn" type="button">
-                  Instant view stage &rarr;
-                </button>
-              </div>
+            <div class="card-badge-box">
+              <span class="badge-lbl">COVERAGE</span>
+              <span class="badge-val">6 + 1</span>
             </div>
           </div>
 
-          <!-- Summoned Shinchan 2D Stage Card (Opened state) -->
-          <div class="summoned-stage-wrapper" id="summoned-stage-wrapper">
-            <div class="stage-action-bar">
-              <button
-                id="replay-summon-btn"
-                class="resummon-pill"
-                type="button"
-                title="Return to Capsule & Re-Summon"
-              >
-                <span>⚡</span>
-                <span>Return to Capsule &amp; Re-Summon</span>
-              </button>
+          <div class="mascot-showcase">
+            <div class="mascot-box" id="shinchan-actor"></div>
+            <div class="mascot-speech">
+              <div class="speech-bubble" id="shinchan-bubble">
+                Exploratory findings: reproduction and intended behaviour require confirmation.
+              </div>
+              <div class="shiro-box" id="shiro-actor"></div>
             </div>
+          </div>
 
-            <div class="stage-2d-card" id="stage-2d-card">
-              <div class="stage-2d-viewport">
-                <canvas id="stage-canvas-2d"></canvas>
-                <div class="speech-bubble-2d" id="shinchan-bubble">
-                  Action Beam QA! Hover any O1–O7 bubble or click me for QA tips!
-                </div>
-                <div class="shinchan-stage-actor" id="shinchan-actor" title="Click Shinchan for Action Beam!"></div>
-                <div class="shiro-stage-actor" id="shiro-actor"></div>
-                <div class="comic-pop-badge" id="comic-pop-badge">ZAP! ACTION BEAM!</div>
-                <div class="stage-telemetry" id="stage-telemetry">SCENE: CHOCOBI | SPEED: 1.0x</div>
-              </div>
-
-              <div class="controls-2d">
-                <div class="shape-pills">
-                  <button class="shape-pill active" type="button" data-scene="chocobi">
-                    Chocobi Orbit
-                  </button>
-                  <button class="shape-pill" type="button" data-scene="action">
-                    Action Burst
-                  </button>
-                  <button class="shape-pill" type="button" data-scene="bugs">
-                    QA Alert Ring
-                  </button>
-                </div>
-
-                <div class="sliders-2d">
-                  <label class="slider-box">
-                    <span>Cartoon Orbit Speed</span>
-                    <input id="speed-2d-slider" type="range" min="0" max="2.5" step="0.1" value="1" />
-                  </label>
-                  <button class="btn-chip" type="button" id="pause-2d-btn">Pause</button>
-                </div>
-              </div>
+          <div class="card-stats-grid">
+            <div class="stat-pill">
+              <span class="stat-num">1.5 Days</span>
+              <span class="stat-lbl">Testing Window</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">11</span>
+              <span class="stat-lbl">Flow Diagrams</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">5 Trials</span>
+              <span class="stat-lbl">Retest Gate</span>
             </div>
           </div>
         </div>
@@ -203,7 +110,7 @@
     <!-- Main Report Body -->
     <main class="main-wrap">
       <!-- Purpose & Approach + Figure 1 -->
-      <section id="approach" class="reveal-2d">
+      <section id="approach">
         <div class="section-header">
           <div>
             <span class="section-tag">01 • Mission Briefing</span>
@@ -212,27 +119,27 @@
         </div>
 
         <div class="two-col">
-          <div class="comic-card tinted-pink">
-            <h3 style="margin-top:0; font-family:var(--font-display);">Purpose</h3>
-            <p id="purpose-text" style="margin-bottom:0;"></p>
+          <div class="info-card tinted-blue">
+            <h3>Purpose</h3>
+            <p id="purpose-text"></p>
           </div>
-          <div class="comic-card tinted-blue">
-            <h3 style="margin-top:0; font-family:var(--font-display);">Testing Approach</h3>
-            <p id="approach-text" style="margin-bottom:0;"></p>
+          <div class="info-card">
+            <h3>Testing Approach</h3>
+            <p id="approach-text"></p>
           </div>
         </div>
 
         <div class="diagram-box" style="margin-top:18px;">
           <div class="diagram-head">
             <span class="diagram-caption">Figure 1: Exploratory testing workflow used for this report</span>
-            <span class="kicker-badge blue" style="font-size:0.68rem;">Animated Flow</span>
+            <span class="kicker-badge outline" style="font-size:0.68rem;">Workflow Diagram</span>
           </div>
           <div class="diagram-svg-wrap" id="fig-1-container"></div>
         </div>
       </section>
 
       <!-- Executive Summary + Figure 2 -->
-      <section id="summary" class="reveal-2d">
+      <section id="summary">
         <div class="section-header">
           <div>
             <span class="section-tag">02 • Executive Summary</span>
@@ -240,7 +147,7 @@
           </div>
         </div>
 
-        <div class="comic-card">
+        <div class="info-card">
           <p id="exec-lead" style="font-size:1.03rem; font-weight:600; margin-top:0;"></p>
           <div class="disclaimer-strip" id="exec-notes"></div>
         </div>
@@ -248,14 +155,14 @@
         <div class="diagram-box" style="margin-top:18px;">
           <div class="diagram-head">
             <span class="diagram-caption">Figure 2: The seven areas covered, grouped by theme and suggested triage tier</span>
-            <span class="kicker-badge blue" style="font-size:0.68rem;">Theme Map</span>
+            <span class="kicker-badge outline" style="font-size:0.68rem;">Theme Map</span>
           </div>
           <div class="diagram-svg-wrap" id="fig-2-container"></div>
         </div>
       </section>
 
       <!-- Scope & Limitations -->
-      <section id="scope" class="reveal-2d">
+      <section id="scope">
         <div class="section-header">
           <div>
             <span class="section-tag">03 • Boundaries</span>
@@ -276,14 +183,14 @@
         </div>
       </section>
 
-      <!-- Detailed Observations (1-7) with 2D Timeline Focus -->
+      <!-- Detailed Observations (1-7) -->
       <section id="observations">
         <div class="section-header">
           <div>
-            <span class="section-tag">04 • Kasukabe Case Files</span>
+            <span class="section-tag">04 • Exploratory Case Files</span>
             <h2 class="section-title">Detailed Observations (1–6) &amp; Proposed Test (7)</h2>
             <p class="section-desc">
-              Filter by testing theme or click a <strong>Workflow Stage</strong> to highlight Observed,
+              Filter by testing theme or select a <strong>Workflow Stage</strong> to highlight Observed,
               Expected, Evidence, or Follow-up steps across all cards and flowcharts.
             </p>
           </div>
@@ -313,7 +220,7 @@
       </section>
 
       <!-- Business Impact & Triage Order -->
-      <section id="impact" class="reveal-2d">
+      <section id="impact">
         <div class="section-header">
           <div>
             <span class="section-tag">05 • Impact &amp; Priority</span>
@@ -334,7 +241,7 @@
           </table>
         </div>
 
-        <div class="comic-card tinted-pink" style="margin-bottom:20px;">
+        <div class="info-card tinted-blue" style="margin-bottom:20px;">
           <p style="margin:0; font-weight:600;">
             This is a suggested investigation order based on potential user impact, not a confirmed
             severity ranking. The product owner should adjust it using actual usage, requirements
@@ -364,7 +271,7 @@
       </section>
 
       <!-- Interactive Retest & Evidence Lab (Figure 11) -->
-      <section id="retest" class="reveal-2d">
+      <section id="retest">
         <div class="section-header">
           <div>
             <span class="section-tag">06 • 5-Attempt Lab</span>
@@ -375,7 +282,7 @@
         <div class="retest-lab">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
-              <h3 style="margin:0; font-family:var(--font-display); color:var(--pink-main);">
+              <h3 style="margin:0; color:var(--blue-deep);">
                 Interactive 5-Trial Reproduction Gate
               </h3>
               <p style="margin:4px 0 0; color:var(--ink-muted); font-size:0.92rem;">
@@ -393,10 +300,7 @@
             <button class="trial-btn" type="button">Trial 5: Pending</button>
           </div>
 
-          <div
-            id="retest-outcome"
-            style="background:#e0f2fe; border:2px solid var(--ink); border-radius:12px; padding:12px 14px; font-family:var(--font-mono); font-size:0.84rem; font-weight:700;"
-          ></div>
+          <div id="retest-outcome" class="retest-outcome-box"></div>
         </div>
 
         <div class="diagram-box" style="margin-top:18px;">
@@ -408,13 +312,13 @@
       </section>
 
       <!-- Questions for Product / QA Owner -->
-      <section id="questions" class="reveal-2d">
+      <section id="questions">
         <div class="section-header">
           <div>
             <span class="section-tag">07 • Clarification Checklist</span>
             <h2 class="section-title">Questions for the Backdoor AI Product / QA Owner</h2>
           </div>
-          <button class="btn-action-beam" type="button" id="copy-questions-btn">
+          <button class="btn-primary-blue" type="button" id="copy-questions-btn">
             Copy All 7 Questions
           </button>
         </div>
@@ -423,7 +327,7 @@
       </section>
 
       <!-- Tester Background & Conclusion -->
-      <section id="profile" class="reveal-2d">
+      <section id="profile">
         <div class="section-header">
           <div>
             <span class="section-tag">08 • QA Engineer Dossier</span>
@@ -432,16 +336,16 @@
         </div>
 
         <div class="two-col">
-          <div class="comic-card profile-card">
+          <div class="info-card profile-card">
             <div id="profile-shinchan-avatar" style="width:110px;"></div>
             <div>
-              <h3 style="margin:0 0 6px; font-family:var(--font-display);">
+              <h3 style="margin:0 0 6px;">
                 Smritilata Sarkar — Conversational AI &amp; LLM QA
               </h3>
               <p id="tester-bg-text" style="margin:0; font-size:0.94rem;"></p>
               <div class="profile-links">
                 <a
-                  class="btn-action-beam"
+                  class="btn-primary-blue"
                   href="https://github.com/smritilata"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -449,7 +353,7 @@
                   GitHub (@smritilata)
                 </a>
                 <a
-                  class="btn-action-beam secondary"
+                  class="btn-secondary-white"
                   href="https://smritilata-qa-portfolio.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -460,8 +364,8 @@
             </div>
           </div>
 
-          <div class="comic-card tinted-blue">
-            <h3 style="margin-top:0; font-family:var(--font-display); color:var(--blue-deep);">
+          <div class="info-card tinted-blue">
+            <h3 style="margin-top:0; color:var(--blue-deep);">
               Conclusion &amp; Next Steps
             </h3>
             <p id="conclusion-text" style="margin-bottom:0; color:var(--ink);"></p>
@@ -474,29 +378,13 @@
       <p style="margin:0 0 6px;">
         <strong>Prepared by Smritilata Sarkar</strong> &nbsp;|&nbsp; QA Engineer &nbsp;|&nbsp; Kolkata, India
       </p>
-      <p style="margin:0; font-size:0.84rem; opacity:0.8;">
-        Shinchan Cartoon QA Portfolio — Backdoor AI Agent Behaviour, Reliability &amp; Workflow Observations
+      <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">
+        Shinchan Bug Report — Backdoor AI Exploratory QA Testing Report
       </p>
     </footer>
 
-    <!-- Floating Re-Summon Pink & Blue Capsule -->
-    <button
-      class="floating-capsule-btn"
-      id="floating-capsule"
-      type="button"
-      title="Scroll to top & Replay Shinchan Summon!"
-      aria-label="Replay Shinchan Summon"
-    >
-      <span class="mini-cap-top"></span>
-      <span class="mini-cap-belt"></span>
-      <span class="mini-cap-bottom"></span>
-      <span class="mini-cap-core">⚡</span>
-    </button>
-
-    <script src="./data.js?v=20261206-7"></script>
-    <script src="./diagrams.js?v=20261206-7"></script>
-    <script src="./audio.js?v=20261206-7"></script>
-    <script src="./engine2d.js?v=20261206-7"></script>
-    <script src="./app.js?v=20261206-7"></script>
+    <script src="./data.js?v=20261206-8"></script>
+    <script src="./diagrams.js?v=20261206-8"></script>
+    <script src="./app.js?v=20261206-8"></script>
   </body>
 </html>

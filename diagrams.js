@@ -57,18 +57,12 @@
     `;
   }
 
-  function arrow(x1, y1, x2, y2, label = "", animated = true) {
+  function arrow(x1, y1, x2, y2, label = "") {
     const mx = (x1 + x2) / 2;
     const my = (y1 + y2) / 2 - 5;
-    const packet = animated
-      ? `<circle r="3.4" fill="#0096ff" stroke="#111827" stroke-width="1.2">
-           <animateMotion dur="1.7s" repeatCount="indefinite" path="M ${x1} ${y1} L ${x2} ${y2}" />
-         </circle>`
-      : "";
     return `
       <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="2"
-        marker-end="url(#qa-arrow)" ${animated ? 'class="flow-pulse"' : ""} />
-      ${packet}
+        marker-end="url(#qa-arrow)" />
       ${
         label
           ? `<text x="${mx}" y="${my}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${escapeXml(
@@ -160,7 +154,7 @@
         ${rectNode(204, 22, 125, 54, ["Note each", "observation"], "blue")}
         ${arrow(329, 49, 362, 49)}
         ${rectNode(362, 22, 160, 54, ["Separate observed", "from needs-verification"], "blue")}
-        <path d="M 442 76 L 442 104 L 300 104 L 300 124" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 442 76 L 442 104 L 300 104 L 300 124" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         ${rectNode(215, 126, 165, 52, ["Reproduce in a", "fresh session"], "blue")}
         ${arrow(380, 152, 412, 152)}
         ${diamondNode(484, 152, 70, 32, ["Reproduced?"])}
@@ -170,7 +164,7 @@
         ${rectNode(608, 158, 240, 44, ["Confirm intended behaviour", "with product owner & Triage"], "blue")}
         ${arrow(484, 184, 484, 200)}
         ${rectNode(14, 126, 178, 56, ["Record as not reproduced;", "note open questions"], "red")}
-        <path d="M 420 160 L 192 160" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 420 160 L 192 160" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         <text x="398" y="176" font-size="10.5" font-weight="700" fill="#334155">no</text>
       `
       ),
@@ -306,19 +300,19 @@
         ${rectNode(224, 20, 170, 56, ["Ask agent to create", "one reminder"], "blue")}
         ${arrow(394, 48, 428, 48)}
         ${rectNode(428, 20, 210, 56, ["Repeat exact request", "before acknowledgement"], "blue")}
-        <path d="M 533 76 L 533 98 L 285 98 L 285 118" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 533 76 L 533 98 L 285 98 L 285 118" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         ${rectNode(190, 118, 190, 52, ["Inspect reminder list", "and action history"], "blue")}
         ${arrow(380, 144, 420, 144)}
         ${diamondNode(492, 144, 72, 34, ["Duplicate", "created?"])}
         ${arrow(564, 144, 622, 144, "yes")}
         ${diamondNode(698, 144, 76, 34, ["Explicit &", "manageable?"])}
-        <path d="M 492 178 L 492 206 L 620 206" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 492 178 L 492 206 L 620 206" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         <text x="530" y="198" font-size="10.5" font-weight="700" fill="#2b8a3e">no</text>
-        <path d="M 698 110 L 698 74" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 698 110 L 698 74" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         <text x="716" y="95" font-size="10.5" font-weight="700" fill="#2b8a3e">yes</text>
         ${rectNode(620, 184, 156, 44, ["Pass"], "green")}
         ${rectNode(650, 22, 150, 50, ["Pass"], "green")}
-        <path d="M 774 144 L 800 144 L 800 184" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 774 144 L 800 144 L 800 184" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         <text x="814" y="162" font-size="10.5" font-weight="700" fill="#c92a2a">no</text>
         ${rectNode(790, 184, 82, 44, ["Raise", "finding"], "red")}
       `
@@ -351,7 +345,7 @@
         ${rectNode(338, 22, 132, 52, ["Run the exact", "prompts"], "blue")}
         ${arrow(470, 48, 494, 48)}
         ${rectNode(494, 16, 175, 64, ["Capture evidence:", "prompt, transcript,", "recording, action log"], "blue")}
-        <path d="M 581 80 L 581 102 L 420 102 L 420 116" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" class="flow-pulse" />
+        <path d="M 581 80 L 581 102 L 420 102 L 420 116" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#qa-arrow)" />
         ${diamondNode(420, 148, 102, 34, ["Reproduced across", "5 attempts?"])}
         ${arrow(318, 148, 224, 148, "yes")}
         ${rectNode(36, 122, 188, 52, ["Mark reproducible;", "share with owner"], "green")}

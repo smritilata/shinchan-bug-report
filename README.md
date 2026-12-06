@@ -1,13 +1,13 @@
 # ⚡ Shinchan Bug Report — Backdoor AI Exploratory QA Testing Report
 
-An interactive **Crayon Shin-chan** themed **White, Pink & Blue Cartoon QA Bug Report** presenting the **Backdoor AI Exploratory QA Testing Report** prepared by **Smritilata Sarkar** (*QA Engineer | Conversational AI | LLM evaluation | Manual & exploratory testing | Kolkata, India*).
+Clean white and sky-blue interactive QA Bug Report presenting the **Backdoor AI Exploratory QA Testing Report** prepared by **Smritilata Sarkar** (*QA Engineer | Conversational AI | LLM evaluation | Manual & exploratory testing | Kolkata, India*), featuring anime-style Shinchan & Shiro illustrations.
 
 - **Live Vercel URL:** https://shinchan-bug-report.vercel.app
 - **GitHub Repository:** https://github.com/smritilata/shinchan-bug-report
 
 ## ✨ Features
 
-- **Pokémon-Style Capsule Summon (`app.js`, `audio.js`)**: Interactive Pink & Blue capsule summon stage with wobble, light pillar, full-screen `#burst-canvas` particle blast, Web Audio API fanfare, and floating re-summon capsule.
-- **Anime-Style Shinchan & Shiro Illustrations (`assets/`)**: Clean-cutout Shinchan and Shiro illustrations with squash-and-stretch Action Beam animations and Pink & Blue theme switching.
+- **Clean White & Sky-Blue Typography (`style.css`, `index.html`)**: Uses `Plus Jakarta Sans` and `JetBrains Mono` with bottom-bar sky-blue marker highlights and zero distracting animations or pink shading.
+- **Anime-Style Shinchan & Shiro Illustrations (`assets/`, `app.js`)**: Clean-cutout Shinchan and Shiro illustrations framed cleanly inside the hero report card.
 - **Complete Exploratory Report Fidelity (`data.js`)**: Purpose, Testing Approach, Executive Summary, Scope & Limitations, all 7 observations, Business Impact Overview, Suggested Triage Order, Owner Questions, Tester Background (Mihup AI), and Conclusion.
-- **11 Animated SVG Flow Diagrams (`diagrams.js`)**: Animated flowcharts for Figures 1–11, diagram-lane hover highlighting, and an interactive 5-Trial Reproduction Gate simulator (`Figure 11`).
+- **11 SVG Flow Diagrams (`diagrams.js`)**: Clean vector flowcharts for Figures 1–11, diagram-lane hover highlighting, and an interactive 5-Trial Reproduction Gate simulator (`Figure 11`).
